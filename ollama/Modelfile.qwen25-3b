@@ -1,0 +1,10 @@
+# Baseline candidate for the fine-tuning project (finetune/PLAN.md): the untuned qwen2.5:3b.
+# Same context length and temperature as ollama/Modelfile.small, so the comparison is fair.
+#
+# Pull it:    ollama pull qwen2.5:3b
+# Build it:   ollama create kartly-base-qwen25-3b -f ollama/Modelfile.qwen25-3b
+# Check it:   ollama show kartly-base-qwen25-3b     (look for "tools" under Capabilities, and num_ctx)
+# Memory:     ollama ps     (PROCESSOR should say 100% GPU on a 4 GB card)
+FROM qwen2.5:3b
+PARAMETER num_ctx 8192
+PARAMETER temperature 0
