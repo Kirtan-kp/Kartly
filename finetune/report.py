@@ -59,6 +59,8 @@ def load_runs(directory: Path) -> tuple[list[Run], list[str]]:
     for path in sorted(directory.glob("*.json")):
         try:
             doc = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(doc, dict) or "summary" not in doc or "results" not in doc:
+                continue  # not an eval run (retrieval reports, caches): not worth a warning
             summary = doc["summary"]
             runs.append(
                 Run(

@@ -105,11 +105,18 @@ def test_the_newest_run_of_each_model_on_the_case_set_is_used() -> None:
 
 def test_unreadable_run_files_are_reported_not_fatal(tmp_path: Path) -> None:
     (tmp_path / "broken.json").write_text("{not json", encoding="utf-8")
-    (tmp_path / "wrong.json").write_text('{"nope": 1}', encoding="utf-8")
+    (tmp_path / "list.json").write_text("[1, 2]", encoding="utf-8")
+    (tmp_path / "other_report.json").write_text('{"nope": 1}', encoding="utf-8")
+    (tmp_path / "bad_summary.json").write_text(
+        '{"summary": {"model": "m"}, "results": []}', encoding="utf-8"
+    )
     runs, problems = report.load_runs(tmp_path)
     assert runs == []
-    assert len(problems) == 2
-    assert all("skipped" in p for p in problems)
+    # Files that are not eval runs are ignored quietly; a run that is malformed is reported.
+    assert sorted(p.split(":")[0] for p in problems) == [
+        "skipped bad_summary.json",
+        "skipped broken.json",
+    ]
 
 
 # ------------------------------------------------------------------------------ end to end

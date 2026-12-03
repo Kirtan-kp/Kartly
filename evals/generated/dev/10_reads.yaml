@@ -584,9 +584,13 @@
     answer:
       must_mention:
       - - bedsheet
+        - bedsheets
         - bed sheet
+        - bed sheets
       - - water bottle
+        - water bottles
         - bottle
+        - bottles
 - id: dev-items-100004
   description: '[generated] Contents of order KRT-100004.'
   tier: 0
@@ -627,10 +631,15 @@
     answer:
       must_mention:
       - - serum
+        - serums
       - - t-shirt
+        - t-shirts
         - t shirt
+        - t shirts
         - tshirt
+        - tshirts
         - tee
+        - tees
 - id: dev-items-100006
   description: '[generated] Contents of order KRT-100006.'
   tier: 0
@@ -651,6 +660,7 @@
     answer:
       must_mention:
       - - lamp
+        - lamps
 - id: dev-items-100007
   description: '[generated] Contents of order KRT-100007.'
   tier: 0
@@ -671,6 +681,7 @@
     answer:
       must_mention:
       - - bottle
+        - bottles
 - id: dev-items-100008
   description: '[generated] Contents of order KRT-100008.'
   tier: 0

@@ -49,6 +49,10 @@ failures. Start with `--repeat 1` (about 80 runs) and check the daily limit on y
 Console limits page before a `--repeat 3` run. A run is saved only when a model's whole suite
 finishes, so Ctrl+C loses that model's partial results; run one hosted model per command.
 
+**Warm up local models.** Ollama loads a model on its first request, which can take longer than
+the eval's timeout and fails the first case. Before a local run, send one throwaway request
+(`ollama run kartly-base-qwen25-3b "hi"`) and check `ollama ps`.
+
 A model that cannot run (not pulled, no key) is reported and skipped; the rest still run.
 Watch `ollama ps` while a local model runs: on a 4 GB card it should say `100% GPU`.
 
