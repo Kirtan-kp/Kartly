@@ -65,7 +65,12 @@ def run_models(
                 build_args(model, split, repeat=repeat, pause=pause, out=out, config=config)
             )
         except KeyboardInterrupt:
-            print(f"\ninterrupted during {model}; earlier runs are already saved", file=sys.stderr)
+            print(
+                f"\ninterrupted during {model}: its partial results are NOT saved, because the "
+                "eval saves a run only when a model's whole suite finishes. Models that finished "
+                "earlier in this batch are saved.",
+                file=sys.stderr,
+            )
             raise
     return codes
 

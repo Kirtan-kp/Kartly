@@ -242,6 +242,18 @@ def test_one_model_that_cannot_run_does_not_stop_the_others() -> None:
     assert "COULD NOT RUN" in baselines.describe(codes)
 
 
+def test_an_interrupt_says_the_partial_run_is_not_saved(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def interrupted(_args: list[str]) -> int:
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        baselines.run_models(["slow_model"], "dev", runner=interrupted)
+    err = capsys.readouterr().err
+    assert "slow_model" in err and "NOT saved" in err
+
+
 def test_the_frozen_test_split_needs_the_final_flag(
     capsys: pytest.CaptureFixture[str],
 ) -> None:

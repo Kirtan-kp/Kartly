@@ -42,6 +42,13 @@ python -m finetune.baselines --split dev --models base_qwen25_3b local_small
 python -m finetune.report --reference groq_small --out finetune/results/dev-baselines.md
 ```
 
+**Free-tier rate limits.** Groq's free tier allows about 8,000 tokens per minute for
+`groq_small`, and a run costs roughly 1,500 tokens (reads) to 3,000 (writes). Use `--pause 20`
+or more, or runs end as `llm_error: RateLimitError` and count as errored, not as passes or
+failures. Start with `--repeat 1` (about 80 runs) and check the daily limit on your Groq
+Console limits page before a `--repeat 3` run. A run is saved only when a model's whole suite
+finishes, so Ctrl+C loses that model's partial results; run one hosted model per command.
+
 A model that cannot run (not pulled, no key) is reported and skipped; the rest still run.
 Watch `ollama ps` while a local model runs: on a 4 GB card it should say `100% GPU`.
 
