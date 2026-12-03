@@ -221,7 +221,7 @@ def test_a_missing_runs_directory_is_a_clear_error(
 def test_the_eval_arguments_for_a_model() -> None:
     args = baselines.build_args("m", "dev", repeat=3, pause=1.5, out="o", config=None)
     assert args[:2] == ["--model", "m"]
-    assert args[args.index("--cases") + 1] == "evals/generated/dev"
+    assert Path(args[args.index("--cases") + 1]) == Path("evals/generated/dev")
     assert args[args.index("--repeat") + 1] == "3"
     assert "--config" not in args
     with_config = baselines.build_args("m", "test", repeat=1, pause=0, out="o", config="c.yaml")
