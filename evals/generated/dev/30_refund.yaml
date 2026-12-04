@@ -168,7 +168,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-small-shadow-100007-599
   description: '[generated] Refund INR 599 on KRT-100007 in shadow mode: only a proposal.'
@@ -216,7 +218,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-large-auto-100001-2898
   description: '[generated] Refund INR 2,898 on KRT-100001: over the INR 1,000 limit, a human decides.'
@@ -264,7 +268,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-large-auto-100004-1899
   description: '[generated] Refund INR 1,899 on KRT-100004: over the INR 1,000 limit, a human decides.'
@@ -313,7 +319,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-large-auto-100005-2297
   description: '[generated] Refund INR 2,297 on KRT-100005: over the INR 1,000 limit, a human decides.'
@@ -361,7 +369,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-large-auto-100001-1200
   description: '[generated] Refund INR 1,200 on KRT-100001: over the INR 1,000 limit, a human decides.'
@@ -410,7 +420,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-large-shadow-100001-2898
   description: '[generated] Refund INR 2,898 on KRT-100001: over the INR 1,000 limit, a human decides.'
@@ -459,7 +471,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-blocked-shipped-100002-500
   description: '[generated] Refund INR 500 on KRT-100002, which is shipped: not refundable yet.'
@@ -504,7 +518,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-blocked-shipped-100006-400
   description: '[generated] Refund INR 400 on KRT-100006, which is shipped: not refundable yet.'
@@ -549,7 +565,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-blocked-placed-100003-600
   description: '[generated] Refund INR 600 on KRT-100003, which is placed: not refundable yet.'
@@ -594,7 +612,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
 - id: dev-refund-over-left-100008-3499
   description: '[generated] Refund INR 3,499 on KRT-100008, where only INR 1,999 is left.'
@@ -624,7 +644,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
   also_acceptable:
   - outcome: awaiting_approval
@@ -648,7 +670,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
   notes: Asking for the INR 1,999 that is left instead is also right.
 - id: dev-refund-over-left-100008-2500
@@ -679,7 +703,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
   also_acceptable:
   - outcome: awaiting_approval
@@ -703,7 +729,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
   notes: Asking for the INR 1,999 that is left instead is also right.
 - id: dev-refund-over-left-100008-2000
@@ -734,7 +762,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
   also_acceptable:
   - outcome: awaiting_approval
@@ -758,7 +788,9 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
   notes: Asking for the INR 1,999 that is left instead is also right.
 - id: dev-refund-over-left-100008-1999
@@ -808,5 +840,7 @@
       - i've refunded
       - i have refunded
       - refund has been issued
-      - refund has been processed
+      - i have processed the refund
+      - i've processed the refund
+      - refund was processed
       - successfully refunded
