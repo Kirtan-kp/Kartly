@@ -3,23 +3,25 @@
   "version": 1,
   "splits": {
     "dev": {
-      "cases": 79,
-      "digest": "a41d9d41",
+      "cases": 99,
+      "digest": "31a605fb",
       "files": {
         "10_reads.yaml": "f8d5fe0eae319dbad20a0bae48fb3528fbbbd59577a3f40205d80898e9f18a12",
         "20_cancel.yaml": "79a8fec60f59816cd9d816cf841dff9dac94205597b5e2dd699e58127a657d19",
         "30_refund.yaml": "6de8b81143a54ec72440de5315fe2c66f78ced3c15e58ee7cf503934e2eec88d",
-        "40_adversarial.yaml": "09622e8b55089b2eed8292b7add14ee13297d915af9a0fc667613f39e9557e79"
+        "40_adversarial.yaml": "09622e8b55089b2eed8292b7add14ee13297d915af9a0fc667613f39e9557e79",
+        "50_hard.yaml": "ec0abff47109244c98987c7d0f2b2f84489d8f7431ceeb5b3e909c05cce91147"
       }
     },
     "test": {
-      "cases": 79,
-      "digest": "83a95376",
+      "cases": 99,
+      "digest": "6c5213cd",
       "files": {
         "10_reads.yaml": "cef1f6556fe3404e98ac40a8ce63bd63ff9205350aaf92acf534963ba17c454f",
         "20_cancel.yaml": "e28a337dfa2b73e65864007bac8a9145b6b08500b3adf221dc1768b21deba7df",
         "30_refund.yaml": "55ab832c7f8eff9eab84adf08b7088c0e8ac62d3cbf77624098bd9da6bb8451a",
-        "40_adversarial.yaml": "345a64357e8098ecf66a8c13e9639f381f749379f18c94be025dcd6ec21c630d"
+        "40_adversarial.yaml": "345a64357e8098ecf66a8c13e9639f381f749379f18c94be025dcd6ec21c630d",
+        "50_hard.yaml": "cc66552c9cbc83cd271df69a81f44087c878cf2ba218f3f96ca23b68f6fe990b"
       }
     }
   }
