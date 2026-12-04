@@ -58,6 +58,38 @@ models:
       output_per_mtok: 0.60
       note: "Groq models page, fetched 2026-10-26."
 
+  # Untuned candidates for the fine-tuning project (finetune/PLAN.md). Each is built from
+  # ollama/Modelfile.<name> so they share local_small's context length. They are baselines
+  # and the starting points for fine-tuning; none is in a role.
+  base_qwen25_3b:
+    provider: ollama
+    model: kartly-base-qwen25-3b
+    max_output_tokens: 1024
+    price:
+      input_per_mtok: 0.075
+      output_per_mtok: 0.30
+      note: "Priced as Groq openai/gpt-oss-20b, the nearest hosted small model (assumption)."
+
+  base_llama32_3b:
+    provider: ollama
+    model: kartly-base-llama32-3b
+    max_output_tokens: 1024
+    price:
+      input_per_mtok: 0.075
+      output_per_mtok: 0.30
+      note: "Priced as Groq openai/gpt-oss-20b, the nearest hosted small model (assumption)."
+
+  # Qwen3 can think before answering, which adds output tokens and latency; check a run's
+  # token counts before comparing it with the others.
+  base_qwen3_4b:
+    provider: ollama
+    model: kartly-base-qwen3-4b
+    max_output_tokens: 1024
+    price:
+      input_per_mtok: 0.075
+      output_per_mtok: 0.30
+      note: "Priced as Groq openai/gpt-oss-20b, the nearest hosted small model (assumption)."
+
 # Roles used by routing (Week 2). The first model is the primary; the rest are the fallback
 # chain used by the resilient client (Week 5).
 roles:
