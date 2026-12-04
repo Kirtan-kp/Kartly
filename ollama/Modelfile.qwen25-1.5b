@@ -1,0 +1,11 @@
+# Smaller baseline for the fine-tuning project (finetune/PLAN.md): the untuned qwen2.5:1.5b.
+# The 3B model already scores about as well as the hosted model on the dev split, so the project
+# tries to make a model this size match it. Same context length and temperature as the others.
+#
+# Pull it:    ollama pull qwen2.5:1.5b
+# Build it:   ollama create kartly-base-qwen25-1.5b -f ollama/Modelfile.qwen25-1.5b
+# Check it:   ollama show kartly-base-qwen25-1.5b     (look for "tools" under Capabilities, and the licence)
+# Memory:     ollama ps     (PROCESSOR should say 100% GPU on a 4 GB card)
+FROM qwen2.5:1.5b
+PARAMETER num_ctx 8192
+PARAMETER temperature 0
