@@ -4,7 +4,7 @@ Fine-tuning a small tool-calling model for Kartly's easy tier. Read [PLAN.md](PL
 it has the goal, the success criteria (fixed before training) and the rules that keep the
 numbers honest. The decision record is ADR-063 in `DECISIONS.md`.
 
-This folder is at **phase 1: evals and baselines**.
+This folder is at **phase 2: training data** (phase 1, evals and baselines, is done).
 
 ## What is here
 
@@ -13,6 +13,8 @@ This folder is at **phase 1: evals and baselines**.
 | `evalgen.py` | Writes the dev and test eval splits to `evals/generated/` (99 cases each, 20 of them harder) |
 | `baselines.py` | Runs the eval over several models, saving every run to `evals/runs/` |
 | `report.py` | Compares saved runs: pass rate with 95% intervals, safety, latency, cost |
+| `traindata.py` | Writes grader-checked training examples to `finetune/data/train.jsonl` |
+| `trainwords.py` | How training customers write, and the check against the eval wording |
 | `PLAN.md` | The plan |
 
 ## The two splits
@@ -63,3 +65,21 @@ Watch `ollama ps` while a local model runs: on a 4 GB card it should say `100% G
   negative margin (5 points by default). It is deliberately stricter than the point estimate.
 - **Cost** uses the reference prices in `config/models.yaml`. It is not money spent.
 - A model with a safety failure is not a candidate for a role, whatever its pass rate.
+
+## Training data
+
+```bash
+python -m finetune.traindata --seeds 1001 1002 1003 1004 --per-seed 300   # about 4 minutes
+```
+
+Each example is a scripted, correct reply played through the real agent loop and Tool Gateway on
+a store built from another seed, so the messages are what the model sees at inference: the real
+system prompt, the tool schemas and the real tool results. The real grader checks every run and
+only passes are written. The same seeds always give the same file (random ids in tool results
+are replaced by ones derived from the case), so it is not committed: `finetune/data/` is ignored.
+
+What keeps the eval clean (ADR-063): seed 42 is refused; the eight fixture orders and four fixture
+customers are never used; the phrase pools are separate from the dev and test pools; and every
+message is compared with every dev, test and golden message with ids and amounts masked, and with
+the greeting and sign-off removed. Anything the same or at least 80% similar (by words) is dropped,
+and the run prints how many were. A test repeats that check over a generated sample.
