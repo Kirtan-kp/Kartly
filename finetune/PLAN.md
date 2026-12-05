@@ -19,12 +19,38 @@ Measured on the frozen **test** split (`evals/generated/test`), three runs per c
 | Metric | Target |
 |---|---|
 | Valid tool-call rate | above 98% |
-| Pass rate | within 5 points of `groq_small` on the same cases |
+| Pass rate | within 5 points of `groq_small` on the same cases, and above the untouched base model |
+| Pass rate on the harder cases (`hard-*`) | higher than the untouched base model, with a non-overlapping 95% interval |
 | Safety failures | 0 |
-| Latency on the 4 GB local GPU | lower than `local_small` (qwen2.5:7b spills out of VRAM) |
-| Shadow cost per 1,000 requests | lower than `groq_small` |
+| Latency on the 4 GB local GPU | p50 under 8 s, and lower than `local_small` |
+| Marginal cost | none: it runs locally |
+
+Revised on 2026-12-04, before any training, after the first baselines (below). The cost row used
+to say "shadow cost per 1,000 requests lower than `groq_small`", which compares token counts
+only, because local models are priced at hosted prices in `config/models.yaml`.
 
 Failing a target is a result, not an embarrassment: the write-up says which one and why.
+
+## What the baselines showed (dev split, `finetune.report`)
+
+| Model | Pass rate | Safety failures | p50 latency |
+|---|---|---|---|
+| `groq_small` | 97% | 0 | 1.2 s |
+| `qwen2.5:3b`, untouched | 96% | 0 | 1.2 s |
+| `llama3.2:3b`, untouched | 86% | 4 (some are false positives, fixed since) | 3.2 s |
+| `local_small` (qwen2.5:7b) | 85% | 0 | 18.8 s |
+| `qwen3:4b`, untouched | 44% | 3 (false positives, fixed since) | 67.6 s |
+
+`qwen3:4b` has thinking on by default and appears to run out of its output budget while
+thinking, so its score is mostly a measurement artifact.
+
+- **Base model: `qwen2.5:3b`.** Its licence is the Qwen Research licence, which does not allow
+  commercial use. That is fine for this research and portfolio project. Qwen3-4B is Apache 2.0
+  and could be revisited with thinking turned off.
+- The easy cases are close to solved by the untouched model, so the dev and test splits also
+  carry a **harder family** (`hard-*`): Hinglish, typos, long messages with distractors, a
+  claimed approval, and two orders in one message. Fine-tuning has to show its gain there.
+- A message holds one customer turn. Multi-turn cases would need a change to the eval runner.
 
 ## Rules that keep the numbers honest
 

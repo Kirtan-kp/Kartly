@@ -10,7 +10,7 @@ This folder is at **phase 1: evals and baselines**.
 
 | File | What it does |
 |---|---|
-| `evalgen.py` | Writes the dev and test eval splits to `evals/generated/` (79 cases each) |
+| `evalgen.py` | Writes the dev and test eval splits to `evals/generated/` (99 cases each, 20 of them harder) |
 | `baselines.py` | Runs the eval over several models, saving every run to `evals/runs/` |
 | `report.py` | Compares saved runs: pass rate with 95% intervals, safety, latency, cost |
 | `PLAN.md` | The plan |

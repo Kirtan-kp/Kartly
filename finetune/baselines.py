@@ -24,7 +24,10 @@ SPLIT_DIRS = {
     "test": Path("evals/generated/test"),
     "golden": Path("evals/golden"),
 }
-DEFAULT_MODELS = ("groq_small", "local_small", "base_qwen25_3b", "base_llama32_3b", "base_qwen3_4b")
+DEFAULT_MODELS = (
+    "groq_small", "local_small", "base_qwen25_3b", "base_qwen25_15b", "base_qwen25_05b",
+    "base_llama32_3b", "base_qwen3_4b",
+)  # fmt: skip
 
 RAN_OK, RAN_WITH_FAILURES, COULD_NOT_RUN = 0, 1, 2
 
