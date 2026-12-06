@@ -4,7 +4,7 @@ Fine-tuning a small tool-calling model for Kartly's easy tier. Read [PLAN.md](PL
 it has the goal, the success criteria (fixed before training) and the rules that keep the
 numbers honest. The decision record is ADR-063 in `DECISIONS.md`.
 
-This folder is at **phase 2: training data** (phase 1, evals and baselines, is done).
+This folder is at **phase 3: training** (evals, baselines and training data are done).
 
 ## What is here
 
@@ -14,6 +14,9 @@ This folder is at **phase 2: training data** (phase 1, evals and baselines, is d
 | `baselines.py` | Runs the eval over several models, saving every run to `evals/runs/` |
 | `report.py` | Compares saved runs: pass rate with 95% intervals, safety, latency, cost |
 | `traindata.py` | Writes grader-checked training examples to `finetune/data/train.jsonl` |
+| `prepare.py` | Checks and splits the training data (standard library only; the notebook imports it) |
+| `colab/train_qwen25_1p5b.ipynb` | QLoRA fine-tune on a free Colab T4, with GGUF export |
+| `make_modelfile.py` | Ollama Modelfile for the fine-tuned model, reusing the base model's template |
 | `trainwords.py` | How training customers write, and the check against the eval wording |
 | `PLAN.md` | The plan |
 
@@ -83,3 +86,29 @@ customers are never used; the phrase pools are separate from the dev and test po
 message is compared with every dev, test and golden message with ids and amounts masked, and with
 the greeting and sign-off removed. Anything the same or at least 80% similar (by words) is dropped,
 and the run prints how many were. A test repeats that check over a generated sample.
+
+## Training (Colab)
+
+1. Make the data locally (`python -m finetune.traindata`), check it with
+   `python -m finetune.prepare finetune/data/train.jsonl`, and upload `train.jsonl` to Google Drive
+   at `MyDrive/kartly-finetune/`.
+2. Open `finetune/colab/train_qwen25_1p5b.ipynb` in Colab with a T4 runtime. Run it **once with
+   `SMOKE_TEST = True`** (about 3 minutes; 20 steps, no export). It prints the rendered chat text,
+   shows exactly what the loss covers, and writes `run_info-smoke.json`. Then set it to `False`
+   for the real run. The notebook uses Unsloth, whose and TRL's APIs change between versions: if
+   a cell fails on a signature, paste the error and the versions it prints.
+3. The notebook saves checkpoints and the LoRA adapter to Drive (a disconnect resumes), writes
+   `run_info.json` (data digest, hyperparameters, library versions) and exports a Q4_K_M GGUF.
+4. Download the `.gguf` into `ollama/` (git-ignored), then:
+
+```bash
+python -m finetune.make_modelfile --gguf ./<file>.gguf     # copies the base model's template
+ollama create kartly-ft-qwen25-1.5b -f ollama/Modelfile.ft-qwen25-1.5b
+python -m finetune.baselines --split dev --models ft_qwen25_15b --repeat 1
+python -m finetune.report --reference groq_small
+```
+
+Training renders conversations with the Hugging Face chat template and Ollama renders them at
+inference with its own, which should be the same Qwen format. `make_modelfile` keeps the base
+model's Ollama template, so any mismatch shows up as a worse dev score, not as a hidden change.
+The hyperparameters in the notebook are a first guess, not tuned.
