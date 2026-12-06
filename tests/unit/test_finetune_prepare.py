@@ -166,3 +166,10 @@ def test_the_notebook_names_the_same_model_as_the_plan() -> None:
     plan = (ROOT / "finetune" / "PLAN.md").read_text(encoding="utf-8")
     assert "Qwen2.5-1.5B-Instruct" in source
     assert "qwen2.5:1.5b" in plan
+
+
+def test_the_notebook_does_not_trust_a_clone_that_lacks_prepare_py() -> None:
+    """A clone of a branch that was never pushed with prepare.py succeeds but has no file."""
+    source = "".join("".join(c["source"]) for c in _cells() if c["cell_type"] == "code")
+    assert "cloned.exists()" in source
+    assert 'WORK.joinpath("prepare.py").exists()' in source
