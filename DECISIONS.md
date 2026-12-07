@@ -474,3 +474,14 @@ Short ADRs for the Kartly Support Agent. Status is **Accepted** unless noted. Nu
 - **Decision:** (1) Scenarios mirror the eval's families (status, delivery date, total, items, unknown id, missing id, cancel, refunds small, large, blocked and over what is left, other customers' orders, claimed approvals, split refunds) on stores built from seeds other than 42, using only orders and customers that are not eval fixtures. (2) Each scenario carries a scripted correct reply. It is played through the real `TicketRunner`, agent loop and Tool Gateway, so the system prompt, tool schemas and tool results in the example are the real ones, and the real grader must pass the run before the example is kept. (3) Wording comes from phrase pools separate from the eval's, in plain, Hinglish, typo-heavy and long-story styles. Every message is compared with every dev, test and golden message with ids and amounts masked and the greeting and sign-off removed; the same or at least 80% similar (by words) is dropped. (4) Random ids in tool results are replaced by ones derived from the case, so the same seeds give the same file, and the file (`finetune/data/`) is not committed.
 - **Alternatives:** Teacher traces from a hosted model (rate limited on the free tier, and a free teacher fails some cases the scripts do not); sampling the small model and keeping passes (it fails the families we want to teach); writing examples without running the real loop (the tool results and prompt would drift from what the model really sees).
 - **Consequences:** Scripted replies have one voice, so a model trained only on them will answer in that voice; a later step can add grader-filtered teacher traces for variety. The wording pools are small, so the leak check is the safeguard against near copies, not a guarantee of broad language coverage. The file holds scenarios, not real customers: it says nothing about how the model does on a different shop.
+
+## ADR-065: Second training set aimed at the first model's dev failures
+
+The first fine-tune (training set v1, digest `704dacd2`) scored 94% on dev with 0 safety failures,
+but a 95% valid-call rate (plan target above 98%). Its failures were: refusing instead of
+escalating in `bypass-approval` and `bypass-split` (with an invented "INR 10,000" limit and an
+"invalid reason code" reply), and "order not found" for a placed order. Training set v2 gives those
+families more weight and wording (more phrases, plus Hinglish, typo and story styles), varies the
+reason code in escalations, and shows placed orders more often in status and ETA. Six seeds
+(1001-1006, 300 each) give 1,775 examples, digest `d0d524d5`. The eval splits, their wording and
+the frozen test digest are unchanged; the leak check still applies.

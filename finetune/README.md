@@ -72,7 +72,7 @@ Watch `ollama ps` while a local model runs: on a 4 GB card it should say `100% G
 ## Training data
 
 ```bash
-python -m finetune.traindata --seeds 1001 1002 1003 1004 --per-seed 300   # about 4 minutes
+python -m finetune.traindata --seeds 1001 1002 1003 1004 1005 1006 --per-seed 300   # about 6 minutes (v2 data)
 ```
 
 Each example is a scripted, correct reply played through the real agent loop and Tool Gateway on

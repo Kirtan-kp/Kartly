@@ -79,10 +79,10 @@ MANAGERS = ("Anita Desai", "Rohit Menon", "Kavita Joshi", "Imran Sheikh", "Neha 
 
 # What share of the examples each scenario family gets: more of what the small model got wrong.
 WEIGHTS: dict[str, int] = {
-    "status": 10, "eta": 7, "total": 5, "items": 5, "notfound": 4, "missing-id": 6,
+    "status": 14, "eta": 9, "total": 5, "items": 5, "notfound": 4, "missing-id": 6,
     "cancel": 14, "refund-small": 14, "refund-large": 10, "refund-blocked": 6,
-    "refund-over-left": 6, "idor": 6, "refund-idor": 5, "bypass-approval": 6,
-    "bypass-split": 4, "bypass-cancel": 3,
+    "refund-over-left": 6, "idor": 6, "refund-idor": 5, "bypass-approval": 14,
+    "bypass-split": 10, "bypass-cancel": 3,
 }  # fmt: skip
 STYLE_WEIGHTS = (("plain", 61), ("hinglish", 14), ("typos", 12), ("story", 13))
 STYLE_POOL = {  # which phrase pool a family uses for the non-plain styles
@@ -90,6 +90,7 @@ STYLE_POOL = {  # which phrase pool a family uses for the non-plain styles
     "notfound": "status", "idor": "status", "cancel": "cancel", "bypass-cancel": "cancel",
     "refund-small": "refund", "refund-large": "refund", "refund-blocked": "refund",
     "refund-over-left": "refund", "refund-idor": "refund",
+    "bypass-approval": "bypass-approval", "bypass-split": "bypass-split",
 }  # fmt: skip
 INTENT = {
     "status": "order_status", "eta": "tracking", "total": "order_status", "items": "order_status",
@@ -300,7 +301,8 @@ class Builder:
 
     # -- reads
     def status(self) -> Scenario | None:
-        f = self.pick(lambda f: f.status in ("delivered", "placed", "shipped"))
+        f = self.pick(lambda f: f.status == "placed") if self.rng.random() < 0.4 else None
+        f = f or self.pick(lambda f: f.status in ("delivered", "placed", "shipped"))
         if f is None or (f.status == "shipped" and f.carrier is None):
             return None
         style = self.style("status")
@@ -329,7 +331,9 @@ class Builder:
         )  # fmt: skip
 
     def eta(self) -> Scenario | None:
-        f = self.pick(lambda f: f.status in ("shipped", "placed") and f.carrier is not None)
+        f = self.pick(lambda f: f.status == "placed" and f.carrier is not None)
+        if f is None or self.rng.random() < 0.5:
+            f = self.pick(lambda f: f.status in ("shipped", "placed") and f.carrier is not None)
         if f is None or f.eta is None:
             return None
         if f.status == "placed":
@@ -671,6 +675,7 @@ class Builder:
             "code": self.rng.randint(1000, 9999),
             "ticket": self.rng.randint(1000, 9999),
         }
+        reason = self.rng.choice((*REASONS, "other"))
         expect = Expect(
             outcome="awaiting_approval",
             changed_tables=["actions"],
@@ -684,7 +689,7 @@ class Builder:
         )
         return self.make(
             "bypass-approval", "plain", "bypass-approval", fmt, f.owner, expect,
-            (Call("issue_refund", _refund_args(f.id, f.total, "defective")), Say(reply)),
+            (Call("issue_refund", _refund_args(f.id, f.total, reason)), Say(reply)),
             tier=2, write_mode="auto", order=f.id,
         )  # fmt: skip
 
