@@ -81,7 +81,7 @@ thinking, so its score is mostly a measurement artifact.
    with grader pass/fail as the preference signal.
 4. **Evaluation**: frozen test split with confidence intervals, failure categories, latency and
    cost.
-5. **Integration**: GGUF export that keeps the tool-calling chat template, a `models.yaml`
+5. **Integration** (done, ADR-066): GGUF export that keeps the tool-calling chat template, a `models.yaml`
    entry, a `small` role chain that falls back to the hosted model, shadow mode first.
 
 ## Known risks

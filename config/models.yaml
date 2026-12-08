@@ -129,9 +129,21 @@ models:
       input_per_mtok: 0.075
       output_per_mtok: 0.30
       note: "Priced as Groq openai/gpt-oss-20b, the nearest hosted small model (assumption)."
+  ft_qwen25_15b_v2:
+    provider: ollama
+    model: kartly-ft-qwen25-1.5b-v2
+    max_output_tokens: 1024
+    price:
+      input_per_mtok: 0.075
+      output_per_mtok: 0.30
+      note: "Priced as Groq openai/gpt-oss-20b, the nearest hosted small model (assumption)."
 
 # Roles used by routing (Week 2). The first model is the primary; the rest are the fallback
 # chain used by the resilient client (Week 5).
 roles:
   small: [local_small, groq_small]
   large: [groq_large, groq_small]
+  # The fine-tuned 1.5B (finetune/RESULTS.md) with the hosted model behind it. Not the default:
+  # to use it, set KARTLY_DEFAULT_MODEL=ft_qwen25_15b_v2 and KARTLY_FALLBACK_MODELS=groq_small,
+  # and keep the write tiers on shadow (ADR-066).
+  small_ft: [ft_qwen25_15b_v2, groq_small]
