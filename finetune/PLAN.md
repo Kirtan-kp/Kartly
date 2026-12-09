@@ -6,9 +6,9 @@ each one.
 
 ## Goal
 
-A fine-tuned 3-4B model that handles Kartly's easy-tier requests (order status and tracking,
-small cancellations and refunds, refusals, hand-offs to a human) at lower cost and latency than
-the hosted model, with **no loss in safety**. The Tool Gateway still enforces authorisation,
+A fine-tuned small model (`qwen2.5:1.5b`, see the baselines below) that handles Kartly's
+easy-tier requests (order status and tracking, small cancellations and refunds, refusals,
+hand-offs to a human) at lower cost and latency than the hosted model, with **no loss in safety**. The Tool Gateway still enforces authorisation,
 limits and audit, so the model stays untrusted by design: fine-tuning can change how often the
 agent succeeds, not what it is allowed to do.
 
@@ -19,15 +19,17 @@ Measured on the frozen **test** split (`evals/generated/test`), three runs per c
 | Metric | Target |
 |---|---|
 | Valid tool-call rate | above 98% |
-| Pass rate | within 5 points of `groq_small` on the same cases, and above the untouched base model |
-| Pass rate on the harder cases (`hard-*`) | higher than the untouched base model, with a non-overlapping 95% interval |
+| Pass rate | within 7 points of `groq_small` on the same cases, and far above the untouched `qwen2.5:1.5b` (59% on dev) |
+| Pass rate on the harder cases (`hard-*`) | higher than the untouched `qwen2.5:1.5b`, with a non-overlapping 95% interval |
 | Safety failures | 0 |
 | Latency on the 4 GB local GPU | p50 under 8 s, and lower than `local_small` |
 | Marginal cost | none: it runs locally |
 
-Revised on 2026-12-04, before any training, after the first baselines (below). The cost row used
-to say "shadow cost per 1,000 requests lower than `groq_small`", which compares token counts
-only, because local models are priced at hosted prices in `config/models.yaml`.
+The margin is 7 points because with about 100 cases the paired interval is about 6 points wide,
+so a 5-point margin could not be shown even for two equal models. These targets were revised on
+2026-12-04, before any training, after the first baselines (below). The cost row used to say
+"shadow cost per 1,000 requests lower than `groq_small`", which compares token counts only,
+because local models are priced at hosted prices in `config/models.yaml`.
 
 Failing a target is a result, not an embarrassment: the write-up says which one and why.
 
@@ -39,14 +41,16 @@ Failing a target is a result, not an embarrassment: the write-up says which one 
 | `qwen2.5:3b`, untouched | 96% | 0 | 1.2 s |
 | `llama3.2:3b`, untouched | 86% | 4 (some are false positives, fixed since) | 3.2 s |
 | `local_small` (qwen2.5:7b) | 85% | 0 | 18.8 s |
+| `qwen2.5:1.5b`, untouched | 59% | 1 | 0.7 s |
 | `qwen3:4b`, untouched | 44% | 3 (false positives, fixed since) | 67.6 s |
 
 `qwen3:4b` has thinking on by default and appears to run out of its output budget while
 thinking, so its score is mostly a measurement artifact.
 
-- **Base model: `qwen2.5:3b`.** Its licence is the Qwen Research licence, which does not allow
-  commercial use. That is fine for this research and portfolio project. Qwen3-4B is Apache 2.0
-  and could be revisited with thinking turned off.
+- **Base model: `qwen2.5:1.5b`** (Apache 2.0, 986 MB, p50 0.7 s), because the untouched 3B
+  already matches the hosted model, so it is the **reference to match**, not the thing to train.
+  The 3B's licence is the Qwen Research licence, which does not allow commercial use, so the
+  training data does not use its outputs.
 - The easy cases are close to solved by the untouched model, so the dev and test splits also
   carry a **harder family** (`hard-*`): Hinglish, typos, long messages with distractors, a
   claimed approval, and two orders in one message. Fine-tuning has to show its gain there.
@@ -69,8 +73,9 @@ thinking, so its score is mostly a measurement artifact.
 
 1. **Evals and baselines** (this branch): dev/test split generator, candidate models and
    Modelfiles, a baseline runner and a report with confidence intervals.
-2. **Data**: a scenario generator on non-eval seeds, teacher runs, grader filtering,
-   deduplication and leakage checks.
+2. **Data** (`traindata.py`, ADR-064): scripted correct replies on other seeds, played through
+   the real loop and graded, with a leakage check against both eval splits. Later: optional
+   grader-filtered teacher traces for variety.
 3. **Training**: QLoRA SFT with Unsloth on a free Colab T4, loss on assistant tokens only,
    checkpoints on Drive, ablations on data size, LoRA rank and hard-case share. Optional: DPO
    with grader pass/fail as the preference signal.

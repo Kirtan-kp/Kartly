@@ -30,3 +30,8 @@ htmlcov/
 .env.deploy.smoke
 docker-compose.smoke.yml
 evals/runs
+# Training data is regenerated from its seeds (finetune/README.md)
+finetune/data/
+
+# Model weights are built from the Colab notebook, not committed
+*.gguf

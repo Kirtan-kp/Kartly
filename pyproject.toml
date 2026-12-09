@@ -60,6 +60,10 @@ extend-exclude = ["src/kartly/store/migrations/versions"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
+[tool.ruff.lint.per-file-ignores]
+# Colab notebooks are top-to-bottom scripts: imports where they are used, short names, long prints.
+"*.ipynb" = ["E402", "E501", "E741", "B905"]
+
 [tool.mypy]
 python_version = "3.11"
 strict = true
