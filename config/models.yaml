@@ -135,3 +135,7 @@ models:
 roles:
   small: [local_small, groq_small]
   large: [groq_large, groq_small]
+  # The fine-tuned 1.5B (finetune/RESULTS.md) with the hosted model behind it. Not the default:
+  # to use it, set KARTLY_DEFAULT_MODEL=ft_qwen25_15b_v2 and KARTLY_FALLBACK_MODELS=groq_small,
+  # and keep the write tiers on shadow (ADR-066).
+  small_ft: [ft_qwen25_15b_v2, groq_small]
