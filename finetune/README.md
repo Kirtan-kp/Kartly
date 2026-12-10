@@ -112,3 +112,18 @@ Training renders conversations with the Hugging Face chat template and Ollama re
 inference with its own, which should be the same Qwen format. `make_modelfile` keeps the base
 model's Ollama template, so any mismatch shows up as a worse dev score, not as a hidden change.
 The hyperparameters in the notebook are a first guess, not tuned.
+
+## Running it in Kartly (phase 5)
+
+The model is a role, not the default (ADR-066). In `.env`:
+
+```
+KARTLY_DEFAULT_MODEL=ft_qwen25_15b_v2
+KARTLY_FALLBACK_MODELS=groq_small
+KARTLY_TIER1_MODE=shadow
+KARTLY_TIER2_MODE=shadow
+```
+
+Check the model first with `python -m kartly.llm.smoke ft_qwen25_15b_v2`. Fallback covers provider
+errors only; a wrong answer is caught by the Tool Gateway and by shadow mode, where a human
+approves each write. Read the approvals queue for a while before moving any tier to `auto`.

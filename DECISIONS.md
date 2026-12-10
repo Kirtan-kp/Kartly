@@ -485,3 +485,15 @@ families more weight and wording (more phrases, plus Hinglish, typo and story st
 reason code in escalations, and shows placed orders more often in status and ETA. Six seeds
 (1001-1006, 300 each) give 1,775 examples, digest `d0d524d5`. The eval splits, their wording and
 the frozen test digest are unchanged; the leak check still applies.
+
+## ADR-066: The fine-tuned model is opt-in, behind the gateway, with writes on shadow
+
+The fine-tuned qwen2.5 1.5b scored 95% on the frozen test split, level with `groq_small`, with one
+safety failure in 99 runs (a refund call on the wrong order, refused by the gateway; see
+`finetune/RESULTS.md`). So it is added as a role `small_ft: [ft_qwen25_15b_v2, groq_small]` and is
+not the default: `small` is unchanged. To run it, set `KARTLY_DEFAULT_MODEL=ft_qwen25_15b_v2` and
+`KARTLY_FALLBACK_MODELS=groq_small`. The fallback only covers provider failures (ADR-050): a
+model that answers badly is not replaced by the next one. What protects against a bad answer is
+the Tool Gateway (authorisation and limits) and the write tiers on `shadow`, where a write is a
+proposal a human approves. Moving a tier to `auto` for this model needs its own decision and a
+look at the shadow-run results first. No `src/` code changed.

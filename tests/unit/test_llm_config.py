@@ -65,6 +65,12 @@ def test_extra_body_defaults_to_empty(tmp_path: Path) -> None:
     assert load_models_file(write(tmp_path, VALID)).models["m"].extra_body == {}
 
 
+def test_the_fine_tuned_chain_is_opt_in_and_falls_back_to_groq() -> None:
+    registry = ModelRegistry.from_yaml(SHIPPED, environ={})
+    assert registry.chain("small_ft") == ["ft_qwen25_15b_v2", "groq_small"]
+    assert registry.chain("small")[0] == "local_small"  # the default does not change
+
+
 def test_the_small_role_prefers_the_local_model_then_falls_back_to_groq() -> None:
     chain = ModelRegistry.from_yaml(SHIPPED, environ={}).chain("small")
     assert chain[0] == "local_small" and "groq_small" in chain[1:]
