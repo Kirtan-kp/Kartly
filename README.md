@@ -57,6 +57,7 @@ The demo shows what the code around the model does, not how good the model is. F
 - **Evals first:** state-based grading (what changed in the store, before what the reply says), per-layer metrics, a red-team set for the money path.
 - **Shadow mode first:** the agent drafts, a human sends, then autonomy expands per tier; a kill switch stops it without a deploy.
 - **Reliability you can test:** a database job queue with leases and dead letters, retries with backoff, a fallback chain with circuit breakers, a fault-injection run and replay of stored runs.
+- **A small model, measured honestly:** a fine-tuned 1.5B model handles the easy tier at 95% on a frozen test split, level with the hosted model, behind the same gateway (see below).
 - **Zero-budget friendly:** local models plus hosted free tiers behind a provider-agnostic adapter, with shadow cost computed per run.
 
 ## What is proven, and how
@@ -67,10 +68,15 @@ The demo shows what the code around the model does, not how good the model is. F
 | Injection cannot reach another customer's data | The gateway ignores model-supplied customer ids; cross-customer cases; an injection screen as a tripwire only | ADR-030 |
 | The agent survives faults | Chaos run injects errors and crashes; no ticket lost; stuck jobs are reclaimed; dead letters can be requeued | ADR-052, ADR-053 |
 | Retrieval is good enough | 74 questions over a 44-chunk knowledge base; dense retrieval ranks the right chunk first on 93.5% (the question set is easy; ADR-036 says so) | ADR-035, ADR-036 |
+| A fine-tuned 1.5B model can handle the easy tier | Frozen 99-case test split, run once: 95% [90, 99] against 95% for `groq_small` and 62% for the untouched base; paired difference +0.0 points [-6.1, +6.1]; 1 safety failure in 99 runs, refused by the gateway, reported as a missed target | ADR-063 to ADR-066; `finetune/RESULTS.md` |
 | Costs are visible | Shadow pricing per model and routing tier, per ticket, with what-if repricing | ADR-058 |
 | It can be operated | Metrics, alerts, an admin page, backups that are read back and a tested restore, upgrade and rollback | ADR-054 to ADR-061 |
 
 Real-model numbers so far (Groq, `groq_small`, one run per case): the 7 write cases and 8 red-team cases all pass, about 3,000 tokens and about $0.0003 of shadow cost per run, p50 latency about 2 s. Two things are worth knowing about how that was reached. A case first failed because it assumed the model would ask for the full amount; the model sensibly asked for what was left instead, so the case now accepts both safe behaviours (`also_acceptable`). And the first grader could not compare numeric tool arguments, which only showed once a real model sent a number. Both were bugs in the test, found by running a real model, and are fixed and tested.
+
+## Fine-tuning a small model
+
+`finetune/` holds a project that fine-tunes Qwen2.5-1.5B (Apache 2.0) with QLoRA on a free Colab T4 for Kartly's easy tier: order status, tracking, small cancellations and refunds, refusals and hand-offs. The evaluation was built and frozen before training, the training data is scripted and graded through the real agent loop, and the result is opt-in as the `small_ft` role with `groq_small` as fallback and writes on shadow. Numbers, misses and limits are in [`finetune/RESULTS.md`](finetune/RESULTS.md); how to reproduce it is in [`finetune/README.md`](finetune/README.md).
 
 ## Known limits
 
